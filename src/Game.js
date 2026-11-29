@@ -72,7 +72,7 @@ export class Game {
   constructor(canvas, uiRoot) {
     this.canvas = canvas;
     this.mountKeys = loadMountKeys(); // teclas configuráveis das montarias (menu Controles)
-    this.settings = { master: 0.8, music: 0.5, sfx: 0.85, ambient: 0.5, ui: 0.8, quality: 'medium', showFps: false, crossMode: 'auto', crossColor: 'default', crossSize: 1, crossOpacity: 0.95, touchAuto: true, touchSize: 1, touchHaptic: true, aimMode: 1, notifyDur: 1, difficulty: 'normal' };
+    this.settings = { master: 0.8, music: 0.5, sfx: 0.85, ambient: 0.5, ui: 0.8, quality: 'medium', showFps: false, crossMode: 'auto', crossColor: 'default', crossSize: 1, crossOpacity: 0.95, touchAuto: true, touchSize: 1, touchHaptic: true, aimMode: 1, notifyDur: 1, difficulty: 'normal', itemMarks: true, itemNames: true, itemMarkAlpha: 0.9, itemMarkRange: 1, itemMarkCats: 'all' };
     try {
       Object.assign(this.settings, JSON.parse(platform.getItem(SETTINGS_KEY) || '{}'));
     } catch {

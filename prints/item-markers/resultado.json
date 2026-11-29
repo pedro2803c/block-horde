@@ -1,0 +1,242 @@
+[
+  {
+    "name": "web-1366: spawn de todas as categorias",
+    "pass": true,
+    "detail": "medkit,ammo,shotgun,vest,binoculars,drink,supply"
+  },
+  {
+    "name": "web-1366: indicador por item com ícone SVG",
+    "pass": true,
+    "detail": "{\"n\":7,\"cats\":[\"ammo\",\"consumable\",\"crate\",\"gear\",\"heal\",\"util\",\"weapon\"],\"icons\":true,\"layerVisible\":true}"
+  },
+  {
+    "name": "web-1366: 7 categorias visuais distintas",
+    "pass": true,
+    "detail": "ammo,consumable,crate,gear,heal,util,weapon"
+  },
+  {
+    "name": "web-1366: indicador acompanha o item (acima dele)",
+    "pass": true,
+    "detail": "{\"dx\":1,\"dy\":-31}"
+  },
+  {
+    "name": "web-1366: destaque e instrução ao se aproximar",
+    "pass": true,
+    "detail": "{\"near\":true,\"named\":true,\"txt\":\"Medkit\\nWalk over it to collect\"}"
+  },
+  {
+    "name": "web-1366: coleta validada remove indicador e atualiza recurso",
+    "pass": true,
+    "detail": "{\"dt\":6,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":false,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"8→7\"}"
+  },
+  {
+    "name": "web-1366: confirmação só após coleta (pop) e some depois",
+    "pass": true,
+    "detail": "{\"dt\":6,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":false,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"8→7\"}"
+  },
+  {
+    "name": "web-1366: item atrás de obstáculo não é revelado",
+    "pass": true,
+    "detail": "{\"found\":true,\"shown\":false,\"d\":\"8.9\",\"hiddenLos\":1}"
+  },
+  {
+    "name": "web-1366: preferências (ocultar e filtrar categoria)",
+    "pass": true,
+    "detail": "{\"off\":true,\"cats\":[\"heal\",\"ammo\"]}"
+  },
+  {
+    "name": "web-1366: desempenho com 88 itens (limite 14 ativos)",
+    "pass": true,
+    "detail": "{\"items\":88,\"active\":12,\"msPerUpdate\":0.306}"
+  },
+  {
+    "name": "web-1366: camada não bloqueia toques e fica abaixo do HUD",
+    "pass": true,
+    "detail": "{\"touchMode\":false,\"pe\":\"none\",\"first\":true}"
+  },
+  {
+    "name": "web-1366: sem erros de JavaScript",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "web-1920-cemiterio: spawn de todas as categorias",
+    "pass": true,
+    "detail": "medkit,ammo,shotgun,vest,binoculars,drink,supply"
+  },
+  {
+    "name": "web-1920-cemiterio: indicador por item com ícone SVG",
+    "pass": true,
+    "detail": "{\"n\":7,\"cats\":[\"ammo\",\"consumable\",\"crate\",\"gear\",\"heal\",\"util\",\"weapon\"],\"icons\":true,\"layerVisible\":true}"
+  },
+  {
+    "name": "web-1920-cemiterio: 7 categorias visuais distintas",
+    "pass": true,
+    "detail": "ammo,consumable,crate,gear,heal,util,weapon"
+  },
+  {
+    "name": "web-1920-cemiterio: indicador acompanha o item (acima dele)",
+    "pass": true,
+    "detail": "{\"dx\":1,\"dy\":-39}"
+  },
+  {
+    "name": "web-1920-cemiterio: destaque e instrução ao se aproximar",
+    "pass": true,
+    "detail": "{\"near\":true,\"named\":true,\"txt\":\"Radio\\nWalk over it to collect\"}"
+  },
+  {
+    "name": "web-1920-cemiterio: coleta validada remove indicador e atualiza recurso",
+    "pass": true,
+    "detail": "{\"dt\":5,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":true,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"8→7\"}"
+  },
+  {
+    "name": "web-1920-cemiterio: confirmação só após coleta (pop) e some depois",
+    "pass": true,
+    "detail": "{\"dt\":5,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":true,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"8→7\"}"
+  },
+  {
+    "name": "web-1920-cemiterio: item atrás de obstáculo não é revelado",
+    "pass": true,
+    "detail": "{\"found\":true,\"shown\":false,\"d\":\"8.5\",\"hiddenLos\":1}"
+  },
+  {
+    "name": "web-1920-cemiterio: preferências (ocultar e filtrar categoria)",
+    "pass": true,
+    "detail": "{\"off\":true,\"cats\":[\"heal\",\"ammo\"]}"
+  },
+  {
+    "name": "web-1920-cemiterio: desempenho com 88 itens (limite 14 ativos)",
+    "pass": true,
+    "detail": "{\"items\":88,\"active\":12,\"msPerUpdate\":0.155}"
+  },
+  {
+    "name": "web-1920-cemiterio: camada não bloqueia toques e fica abaixo do HUD",
+    "pass": true,
+    "detail": "{\"touchMode\":false,\"pe\":\"none\",\"first\":true}"
+  },
+  {
+    "name": "web-1920-cemiterio: sem erros de JavaScript",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile-390: spawn de todas as categorias",
+    "pass": true,
+    "detail": "medkit,ammo,shotgun,vest,binoculars,drink,supply"
+  },
+  {
+    "name": "mobile-390: indicador por item com ícone SVG",
+    "pass": true,
+    "detail": "{\"n\":7,\"cats\":[\"ammo\",\"consumable\",\"crate\",\"gear\",\"heal\",\"util\",\"weapon\"],\"icons\":true,\"layerVisible\":true}"
+  },
+  {
+    "name": "mobile-390: 7 categorias visuais distintas",
+    "pass": true,
+    "detail": "ammo,consumable,crate,gear,heal,util,weapon"
+  },
+  {
+    "name": "mobile-390: indicador acompanha o item (acima dele)",
+    "pass": true,
+    "detail": "{\"dx\":1,\"dy\":-19}"
+  },
+  {
+    "name": "mobile-390: destaque e instrução ao se aproximar",
+    "pass": true,
+    "detail": "{\"near\":true,\"named\":true,\"txt\":\"Medkit\\nWalk over it to collect\"}"
+  },
+  {
+    "name": "mobile-390: coleta validada remove indicador e atualiza recurso",
+    "pass": true,
+    "detail": "{\"dt\":18,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":true,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"8→7\"}"
+  },
+  {
+    "name": "mobile-390: confirmação só após coleta (pop) e some depois",
+    "pass": true,
+    "detail": "{\"dt\":18,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":true,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"8→7\"}"
+  },
+  {
+    "name": "mobile-390: item atrás de obstáculo não é revelado",
+    "pass": true,
+    "detail": "{\"found\":true,\"shown\":false,\"d\":\"8.6\",\"hiddenLos\":1}"
+  },
+  {
+    "name": "mobile-390: preferências (ocultar e filtrar categoria)",
+    "pass": true,
+    "detail": "{\"off\":true,\"cats\":[\"heal\",\"ammo\"]}"
+  },
+  {
+    "name": "mobile-390: desempenho com 88 itens (limite 14 ativos)",
+    "pass": true,
+    "detail": "{\"items\":88,\"active\":10,\"msPerUpdate\":0.141}"
+  },
+  {
+    "name": "mobile-390: camada não bloqueia toques e fica abaixo do HUD",
+    "pass": true,
+    "detail": "{\"touchMode\":true,\"pe\":\"none\",\"first\":true}"
+  },
+  {
+    "name": "mobile-390: sem erros de JavaScript",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile-844: spawn de todas as categorias",
+    "pass": true,
+    "detail": "medkit,ammo,shotgun,vest,binoculars,drink,supply"
+  },
+  {
+    "name": "mobile-844: indicador por item com ícone SVG",
+    "pass": true,
+    "detail": "{\"n\":7,\"cats\":[\"ammo\",\"consumable\",\"crate\",\"gear\",\"heal\",\"util\",\"weapon\"],\"icons\":true,\"layerVisible\":true}"
+  },
+  {
+    "name": "mobile-844: 7 categorias visuais distintas",
+    "pass": true,
+    "detail": "ammo,consumable,crate,gear,heal,util,weapon"
+  },
+  {
+    "name": "mobile-844: indicador acompanha o item (acima dele)",
+    "pass": true,
+    "detail": "{\"dx\":0,\"dy\":-18}"
+  },
+  {
+    "name": "mobile-844: destaque e instrução ao se aproximar",
+    "pass": true,
+    "detail": "{\"near\":true,\"named\":true,\"txt\":\"Shotgun\\nWalk over it to collect\"}"
+  },
+  {
+    "name": "mobile-844: coleta validada remove indicador e atualiza recurso",
+    "pass": true,
+    "detail": "{\"dt\":8,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":true,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"7→6\"}"
+  },
+  {
+    "name": "mobile-844: confirmação só após coleta (pop) e some depois",
+    "pass": true,
+    "detail": "{\"dt\":8,\"st\":\"playing\",\"pops\":1,\"taken\":true,\"inList\":false,\"markerGone\":true,\"popNow\":true,\"popGoneLater\":true,\"ammoBefore\":0,\"ammoAfter\":16,\"unlocked\":false,\"pickups\":\"7→6\"}"
+  },
+  {
+    "name": "mobile-844: item atrás de obstáculo não é revelado",
+    "pass": true,
+    "detail": "{\"found\":true,\"shown\":false,\"d\":\"5.8\",\"hiddenLos\":1}"
+  },
+  {
+    "name": "mobile-844: preferências (ocultar e filtrar categoria)",
+    "pass": true,
+    "detail": "{\"off\":true,\"cats\":[\"ammo\",\"crate\",\"heal\"]}"
+  },
+  {
+    "name": "mobile-844: desempenho com 87 itens (limite 14 ativos)",
+    "pass": true,
+    "detail": "{\"items\":87,\"active\":13,\"msPerUpdate\":0.137}"
+  },
+  {
+    "name": "mobile-844: camada não bloqueia toques e fica abaixo do HUD",
+    "pass": true,
+    "detail": "{\"touchMode\":true,\"pe\":\"none\",\"first\":true}"
+  },
+  {
+    "name": "mobile-844: sem erros de JavaScript",
+    "pass": true,
+    "detail": ""
+  }
+]

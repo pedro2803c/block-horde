@@ -7,6 +7,7 @@ import { CROSSHAIRS, CROSSHAIR_ORDER, WEAPON_CROSSHAIR, CROSS_COLORS, crosshairS
 import { ACTIVES, ACTIVE_ORDER, ULTIMATES, ULT_ORDER, PASSIVES, BRANCHES, BUILDS, SYNERGIES, MAX_LEVEL, NODE_REQ, ULT_REQ, levelCost, xpNeed, loadLoadouts, saveLoadouts, ABILITY_LABELS } from './abilities.js';
 import { Preview } from './Preview.js';
 import { icon, weaponIcon, skullSvg } from './icons.js';
+import { ItemMarkers, markCat, MARK_CATS, MARK_FILTERS } from './itemMarkers.js';
 import { platform } from './platform.js';
 import { DIFFICULTIES, DIFF_ROWS, diffOf, fmtMul } from './difficulty.js';
 import { ACTIONS, BROWSER_GUIDE, browserTip, browserName } from './gamepad.js';
@@ -995,6 +996,33 @@ export class UI {
     return this.win('gamepad', 'Controle', close, devs, info, tip ? h('p', { class: 'pad-tip bad' }, icon('warning'), tip) : null, tabs, body, h('div', { class: 'row end' }, btn('primary back', 'check', 'Ok', close)));
   }
 
+  // indicadores de itens no cenário (PROT 68429)
+  itemMarkSettings(slider) {
+    const g = this.g;
+    const s = g.settings;
+    const sw = (ic, label, key) => h('div', { class: 'set' }, icon(ic), h('span', {}, label),
+      h('label', { class: 'switch ctrl' },
+        h('input', { type: 'checkbox', checked: s[key] !== false, role: 'switch', 'aria-label': label, onchange: (e) => {
+          s[key] = e.target.checked;
+          g.saveSettings();
+        } }),
+        h('span', { class: 'track' })));
+    return [
+      h('h3', { class: 'section slashed' }, 'Itens no cenário'),
+      sw('target', 'Mostrar indicadores de itens', 'itemMarks'),
+      sw('info', 'Mostrar nome do item de perto', 'itemNames'),
+      slider('star', 'Intensidade dos indicadores', 'itemMarkAlpha', 0.4, 1, 0.05, () => {}),
+      slider('map', 'Distância de identificação', 'itemMarkRange', 0.6, 1.5, 0.05, () => {}),
+      h('div', { class: 'set' }, icon('backpack'), h('span', {}, 'Categorias exibidas'),
+        h('span', { class: 'select ctrl' }, icon('chevron'),
+          h('select', { 'aria-label': 'Categorias exibidas', onchange: (e) => {
+            s.itemMarkCats = e.target.value;
+            g.saveSettings();
+          } }, [['all', 'Todas'], ['survive', 'Vida, munição e caixas'], ['arsenal', 'Armas, equipamentos e utilitários']].map(([v, t]) => h('option', { value: v, selected: (s.itemMarkCats || 'all') === v }, t))),
+          icon('chevron', 'chev'))),
+    ];
+  }
+
   // celular: tamanho dos botões, tiro automático e vibração
   touchSettings(slider) {
     const g = this.g;
@@ -1066,6 +1094,7 @@ export class UI {
       slider('gamepad', 'Interface e loja', 'ui'),
       h('div', { class: 'set' }, icon('monitor'), h('span', {}, 'Qualidade gráfica'), quality),
       h('div', { class: 'set' }, icon('bolt'), h('span', {}, 'Mostrar FPS'), fps),
+      ...this.itemMarkSettings(slider),
       ...(g.input.touchMode ? this.touchSettings(slider) : []),
       h('p', { class: 'muted' }, 'A quantidade de partículas e zumbis simultâneos muda na próxima partida.'),
       h('div', { class: 'row end' }, btn('primary back', 'check', 'Confirmar', () => this.showScreen(back))));
@@ -2121,6 +2150,8 @@ export class UI {
       setT(this.hBossBar.val, `${fmt(Math.max(0, g.boss.hp))} / ${fmt(g.boss.maxHp)}`);
     }
     g.players.forEach((p, k) => this.updatePlayer(p, k));
+    if (!this.itemMarks && g.mouseWorld) this.itemMarks = new ItemMarkers(g, this.hudEl, g.mouseWorld.clone());
+    if (this.itemMarks) this.itemMarks.update(dt);
     this.updateMountHud();
     this.updatePauseBadge();
     this.radarT = (this.radarT || 0) - dt;
@@ -2407,8 +2438,33 @@ export class UI {
       x.fill();
     };
     // itens: munição amarela, vida vermelha, caixa de madeira marrom, equipamento azul, resto verde
-    const RC = { ammo: '#ffc107', medkit: '#ff6a6a', supply: '#c8904a', vest: '#4fd0ff', helmet: '#4fd0ff', backpack: '#4fd0ff' };
-    for (const cr of g.pickups) if (!cr.taken) dot(cr.x, cr.z, 5, RC[cr.type] || '#9aff6a');
+    // itens: símbolo pequeno por categoria, limitado aos 10 mais relevantes ao redor
+    const filt = MARK_FILTERS[g.settings.itemMarkCats || 'all'];
+    const near = [];
+    for (const cr of g.pickups) {
+      if (cr.taken) continue;
+      const cat = markCat(cr.type);
+      if (filt && !filt.has(cat)) continue;
+      const d = Math.hypot(cr.x - cx, cr.z - cz);
+      if (d > range) continue;
+      near.push({ cr, cat, s: d - MARK_CATS[cat].prio * 2 });
+    }
+    near.sort((a, b) => a.s - b.s);
+    for (const { cr, cat } of near.slice(0, 10)) {
+      const px = R + (cr.x - cx) * k;
+      const py = R + (cr.z - cz) * k;
+      const mc = MARK_CATS[cat];
+      x.fillStyle = mc.color;
+      x.strokeStyle = '#0E1117';
+      x.lineWidth = 2;
+      x.beginPath();
+      if (mc.shape === 'square') x.rect(px - 4.5, py - 4.5, 9, 9);
+      else if (mc.shape === 'diamond') { x.moveTo(px, py - 6); x.lineTo(px + 6, py); x.lineTo(px, py + 6); x.lineTo(px - 6, py); x.closePath(); }
+      else if (mc.shape === 'triangle') { x.moveTo(px, py - 6); x.lineTo(px + 6, py + 5); x.lineTo(px - 6, py + 5); x.closePath(); }
+      else x.arc(px, py, 5, 0, Math.PI * 2);
+      x.stroke();
+      x.fill();
+    }
     for (const s of g.strikes) {
       x.strokeStyle = '#ff3020';
       x.lineWidth = 2;
