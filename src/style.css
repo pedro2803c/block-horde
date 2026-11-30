@@ -1619,7 +1619,7 @@ body.touch .tutorial .tut-btns .btn { font-size: 0.62rem; padding: 0.22rem 0.45r
 /* ==========================================================================
    ECONOMIA — saldo no HUD, loja e perda na morte (tokens do Design System)
    ========================================================================== */
-.top .coin-chip { cursor: pointer; font: inherit; color: inherit; position: relative; pointer-events: auto; border-color: rgba(255, 193, 7, 0.45); }
+.top .coin-chip { cursor: pointer; font: inherit; color: inherit; position: relative; pointer-events: auto; border-color: rgba(255, 193, 7, 0.45); margin: 0; align-self: center; }
 .top .coin-chip svg { color: #FFC107; }
 .top .coin-chip b { color: #FFC107; }
 .top .coin-chip.can-buy { box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.55), 0 0 14px rgba(255, 193, 7, 0.4); }
