@@ -1398,8 +1398,9 @@ body.touch .diff-card .d-rec { font-size: 0.6rem; margin: 0 0.5rem; }
 .mc-row.off .ic { color: var(--muted); }
 @media (max-height: 640px) { .mount-cmds { bottom: 7rem; width: 210px; } .mc-row { font-size: 0.68rem; } }
 
-/* celular: integridade e aviso da montaria sobem para o topo (embaixo ficam os botões de toque) */
-body.touch .mount-bar { top: calc(5.1rem + env(safe-area-inset-top)); bottom: auto; right: auto; left: 50%; transform: translateX(-50%); min-width: 180px; padding: 0.35rem 0.6rem; }
+/* celular: integridade da montaria fica no centro inferior, entre o joystick e os botões */
+body.touch .mount-bar { top: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom)); right: auto; left: 50%; transform: translateX(-50%); min-width: 160px; padding: 0.35rem 0.6rem; }
+body.touch .interact-prompt { display: none !important; }
 body.touch .mount-indicator { display: none !important; }
 body.touch .mount-cmds { top: calc(7.6rem + env(safe-area-inset-top)); bottom: auto; right: auto; left: 50%; transform: translateX(-50%); width: min(220px, 46vw); font-size: 0.62rem; }
 body.touch .mount-waypoint { top: calc(5.1rem + env(safe-area-inset-top)); bottom: auto; right: auto; left: 50%; transform: translateX(-50%); }
