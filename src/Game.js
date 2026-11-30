@@ -3927,8 +3927,12 @@ wm.state = 'destruída';
       this.raycaster.ray.intersectPlane(this.aimPlane, this.mouseWorld);
     }
     for (let i = 0; i < this.players.length; i++) {
-      if (this.mode === 'pvp' && i !== (this.pvpLocalIdx || 0)) continue;
-      this.updatePlayer(this.players[i], dt);
+      const p = this.players[i];
+      if (this.mode === 'pvp' && i !== (this.pvpLocalIdx || 0)) {
+        p.hurtT = Math.max(0, p.hurtT - dt);
+        continue;
+      }
+      this.updatePlayer(p, dt);
     }
     this.updateWorldMount(dt);
     this.flowT -= dt;
